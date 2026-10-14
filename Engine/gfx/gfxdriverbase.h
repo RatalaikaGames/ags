@@ -211,7 +211,7 @@ public:
     Bitmap* GetStageBackBuffer(bool mark_dirty) override;
     bool GetStageMatrixes(RenderMatrixes &rm) override;
 
-    IDriverDependantBitmap *CreateDDB(int width, int height, int color_depth, bool opaque) = 0;
+    IDriverDependantBitmap *CreateDDB(int width, int height, int color_depth, bool opaque) override = 0;
     IDriverDependantBitmap *CreateDDBFromBitmap(Bitmap *bitmap, bool hasAlpha, bool opaque = false) override;
     // Get shared texture from cache, or create from bitmap and assign ID
     IDriverDependantBitmap *GetSharedDDB(uint32_t sprite_id, Bitmap *bitmap, bool hasAlpha, bool opaque) override;

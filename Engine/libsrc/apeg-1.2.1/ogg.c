@@ -34,7 +34,7 @@ static INLINE int buffer_data(APEG_LAYER *layer, ALOGG_INFO *info)
 	if(!pack_feof(layer->pf))
 	{
 		int i = 98304;
-		unsigned char *buf = ogg_sync_buffer(&info->osync, i);
+		char *buf = ogg_sync_buffer(&info->osync, i);
 
 		i = pack_fread(buf, i, layer->pf);
 		if(i < 0)
@@ -488,7 +488,7 @@ void alvorbis_get_data(APEG_LAYER *layer)
 
 	do {
 		/* if there's pending, decoded audio, grab it */
-		if((ret = vorbis_synthesis_pcmout(&info->vdsp, &pcm)) > 0)
+		if((ret = vorbis_synthesis_pcmout(&info->vdsp, (float***)&pcm)) > 0)
 		{
 			signed short *audiobuf = (signed short*)layer->audio.pcm.samples;
 			int count = layer->audio.pcm.point / 2;
